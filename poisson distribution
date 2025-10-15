@@ -1,0 +1,32 @@
+# Poisson parameters
+lambda1 <- 0.2
+lambda2 <- 0.8
+
+# Calculate probabilities
+p1_x3 <- ppois(2, lambda1)  # P(X < 3) = P(X ≤ 2)
+p1_x8 <- ppois(7, lambda1)  # P(X < 8) = P(X ≤ 7)
+p2_x3 <- ppois(2, lambda2)
+p2_x8 <- ppois(7, lambda2)
+
+# Display results
+cat("For lambda = 0.2:\n")
+cat("P(X < 3) =", p1_x3, "\n")
+cat("P(X < 8) =", p1_x8, "\n\n")
+
+cat("For lambda = 0.8:\n")
+cat("P(X < 3) =", p2_x3, "\n")
+cat("P(X < 8) =", p2_x8, "\n")
+
+# Plot both distributions
+x <- 0:10
+y1 <- dpois(x, lambda1)
+y2 <- dpois(x, lambda2)
+
+plot(x, y1, type = "b", pch = 19, col = "blue",
+     main = "Poisson Distributions (λ = 0.2 and λ = 0.8)",
+     xlab = "x", ylab = "Probability")
+lines(x, y2, type = "b", pch = 17, col = "red")
+legend("topright",
+       legend = c("λ = 0.2", "λ = 0.8"),
+       col = c("blue", "red"),
+       pch = c(19, 17))
